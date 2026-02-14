@@ -1,0 +1,35 @@
+# Diagram of Thought - Iterative Reasoning Configuration
+# ======================================================
+
+# LLM provider settings
+llm:
+  # Provider: "openai" or "anthropic"
+  provider: "openai"
+  # Model name (e.g., "gpt-4", "gpt-4o", "claude-3-opus-20240229")
+  model: "gpt-4o"
+  # Maximum tokens for the LLM response
+  max_tokens: 4096
+  # Sampling temperature (lower = more deterministic)
+  temperature: 0.7
+
+# Reasoning loop settings
+reasoning:
+  # Maximum propose-critique iterations before forcing synthesis
+  max_iterations: 10
+  # Prompt mode: "full" (67-line detailed prompt) or "minimal" (34-line concise prompt)
+  prompt_mode: "full"
+  # Rigor level: "strict" (critic must emit @status) or "flexible" (softer critiques)
+  rigor: "strict"
+  # Whether to include typed protocol records (@node, @edge, @status)
+  typed_protocol: true
+
+# Output settings
+output:
+  # Show the full reasoning trace in the console
+  show_trace: true
+  # Save the reasoning trace to a file
+  save_trace: false
+  # Output directory for saved traces
+  trace_dir: "output/"
+  # Output format for trace: "text", "json"
+  trace_format: "json"
